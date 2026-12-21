@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>LAGASATU</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b3c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LAGASATU">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#fff;font-family:system-ui,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+  #off{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;background:#fff;color:#374151}
+  #off button{border:0;background:#0b6b3c;color:#fff;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:700}
+</style>
+</head>
+<body>
+<!-- GANTI dengan URL web app Apps Script Anda (Deploy → Manage deployments → Web app URL, berakhiran /exec) -->
+<iframe id="app" title="LAGASATU" allow="camera; clipboard-write; fullscreen"></iframe>
+<div id="off"><h2>Tidak ada koneksi internet</h2><p>LAGASATU memerlukan internet untuk menampilkan data warga.</p><button onclick="location.reload()">Coba Lagi</button></div>
+<script>
+  var EXEC_URL = 'GANTI_DENGAN_URL_EXEC_APPS_SCRIPT';
+  var f = document.getElementById('app'), off = document.getElementById('off');
+  function load() {
+    if (!navigator.onLine) { off.style.display = 'flex'; f.style.display = 'none'; return; }
+    off.style.display = 'none'; f.style.display = 'block';
+    if (!f.src) f.src = EXEC_URL;
+  }
+  window.addEventListener('online', load); window.addEventListener('offline', load); load();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
