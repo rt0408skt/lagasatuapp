@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LAGASATU">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <style>
   html,body{margin:0;height:100%;background:#fff;font-family:system-ui,sans-serif}
   iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
@@ -23,7 +23,7 @@
 <iframe id="app" title="LAGASATU" allow="camera; clipboard-write; fullscreen"></iframe>
 <div id="off"><h2>Tidak ada koneksi internet</h2><p>LAGASATU memerlukan internet untuk menampilkan data warga.</p><button onclick="location.reload()">Coba Lagi</button></div>
 <script>
-  var EXEC_URL = 'GANTI_DENGAN_URL_EXEC_APPS_SCRIPT';
+  var EXEC_URL = 'https://script.google.com/macros/s/AKfycbzkJtIIE2sk2Q-z0KNTTFnXpZd1CzQCE10F6pdzuOyXv1cdw7hG_eIQKG1qa0hW3ZOymw/exec';
   var f = document.getElementById('app'), off = document.getElementById('off');
   function load() {
     if (!navigator.onLine) { off.style.display = 'flex'; f.style.display = 'none'; return; }
