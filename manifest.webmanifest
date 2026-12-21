@@ -1,7 +1,7 @@
 {
   "name": "LAGASATU - Layanan Warga Satu Pintu",
   "short_name": "LAGASATU",
-  "description": "Layanan Warga Satu Pintu RT.001 RW.008",
+  "description": "Layanan Warga Satu Pintu RT.004 RW.008",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
